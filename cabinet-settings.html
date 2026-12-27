@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=1798361536"><link rel="stylesheet" href="assets/admin.css?v=1798362935"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798362936"><script src="assets/cabinet.js?v=1798362936" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=1798364106"><link rel="stylesheet" href="assets/admin.css?v=1798364730"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798364730" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798365141"><script src="assets/cabinet.js?v=1798365141" defer></script></head>
 <body class="cab">
 <header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
 <nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" aria-current="page">Настройки</a><a href="cabinet-access.html" >Доступ</a></nav>
@@ -28,6 +28,13 @@
 <section id="notify" class="notify"><h2>Уведомления в MAX</h2>
 <p>Новые записи и отмены приходят вам в MAX.</p>
 <div class="row"><form method="post" class=""><input type="hidden" name="do" value="max_test"><button class="btn">Прислать проверочное</button></form><form method="post" class=""><input type="hidden" name="do" value="max_off"><button class="link">Отключить</button></form></div>
+<h2>Клиентам</h2>
+<form method="post" class="stack"><input type="hidden" name="do" value="max_clients">  <label class="check"><input type="checkbox" name="book" value="1" > Записывать в чате с ботом</label><p class="hint under">На сайте появится кнопка «Записаться через MAX». Бот сам спросит услугу, день и время.</p>
+  <label class="check"><input type="checkbox" name="on" value="1" > Присылать клиентам сообщения о записи</label><p class="hint under">Приходят тем, кто записался через бота или нажал «Получать сообщения в MAX» после записи на сайте.</p>
+  <label class="check"><input type="checkbox" name="changes" value="1" checked> Писать, когда я подтверждаю или отменяю запись</label>
+  <div class="field"><label for="hours">Напомнить о визите</label><select id="hours" name="hours"><option value="0" >Не напоминать</option><option value="2" >За 2 часа</option><option value="3" >За 3 часа</option><option value="6" >За 6 часов</option><option value="12" >За 12 часов</option><option value="24" selected>За сутки</option><option value="48" >За двое суток</option></select></div>
+  <div class="field"><label for="note">Добавить к напоминанию</label><input id="note" name="note" maxlength="300" value="" aria-describedby="note-tip"><p class="hint" id="note-tip">Например, как пройти. Рекламу MAX запрещает.</p></div>
+  <button class="btn">Сохранить</button></form>
 </section>
 </main>
 </body></html>

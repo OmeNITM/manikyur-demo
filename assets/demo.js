@@ -54,6 +54,10 @@ const demo = (() => {
     cancelHours: D.cancel_hours,
     starts: (b) => at(b.date, b.start),
     nearest: () => days(D.shortest).find((d) => d.slots.length),
+    soon() {
+      const d = this.nearest();
+      return { soon: d ? `${dateText(d.date)}, ${d.slots[0]}` : null };
+    },
     slots(sel) {
       const v = visit(sel);
       return { visit: v, days: days(v.duration) };
@@ -69,9 +73,9 @@ const demo = (() => {
   };
 })();
 
-const soon = document.querySelector('.soon');
-const nearest = soon && demo.nearest();
-if (nearest) {
-  soon.innerHTML = '<span>Ближайшее время</span> <b></b>';
-  soon.querySelector('b').textContent = `${demo.dateText(nearest.date)}, ${nearest.slots[0]}`;
+const tag = document.querySelector('.soon');
+const { soon } = tag ? demo.soon() : {};
+if (soon) {
+  tag.innerHTML = '<span>Ближайшее время</span> <b></b>';
+  tag.querySelector('b').textContent = soon;
 }

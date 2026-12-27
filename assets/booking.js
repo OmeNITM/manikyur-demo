@@ -281,4 +281,24 @@ if (view) {
 addEventListener('pageshow', () => {
   $('next').disabled = false;
   refresh();
+  updateSoon();
 });
+
+// ---------- Ближайшее время на первом экране ----------
+
+async function updateSoon() {
+  if (document.hidden) return;
+  const tag = document.querySelector('.soon');
+  let soon;
+  try {
+    ({ soon } = await post('soon', {}));
+  } catch {
+    return; // нет связи: остаётся прежняя дата, спросим в следующий раз
+  }
+  const text = soon ?? 'Онлайн-запись';
+  if (tag.querySelector('b').textContent === text) return;
+  tag.replaceChildren(...(soon ? [el('span', { textContent: 'Ближайшее время' }), ' '] : []), el('b', { textContent: text }));
+  if (!form.contains(document.activeElement)) refresh();
+}
+setInterval(updateSoon, 30000);
+document.addEventListener('visibilitychange', updateSoon);

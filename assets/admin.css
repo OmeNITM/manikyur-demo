@@ -45,5 +45,7 @@
 .code-text { margin-bottom: 12px; font-size: clamp(1.125rem, 5.4vw, 1.75rem); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; user-select: all; }
 .login > p { margin-top: 18px; } .login > p a { display: inline-block; padding-block: 10px; }
 .contact-fields { align-items: start; } .contact-fields .hint { margin-top: 6px; font-size: .875rem; }
-.notify { margin-top: 48px; scroll-margin-top: 80px; } .notify h2 { margin-top: 0; } .notify .msg { margin-block: 12px; } .steps { display: grid; gap: 12px; margin: 16px 0; padding-left: 1.4em; list-style: decimal; } .steps .btn { margin-top: 10px; } .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; }
+.notify { margin-top: 48px; scroll-margin-top: 80px; } .notify h2:first-child { margin-top: 0; } .notify .msg { margin-block: 12px; } .steps { display: grid; gap: 12px; margin: 16px 0; padding-left: 1.4em; list-style: decimal; } .steps .btn { margin-top: 10px; } .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; }
 .row form { display: flex; align-items: center; margin: 0; }
+.notify .stack { gap: 14px; } .hint.under { margin: -10px 0 0 34px; font-size: .9375rem; }
+.news:empty { display: none; } .news { margin: 0 0 12px; font-weight: 500; } .visit.fresh { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 12px; }

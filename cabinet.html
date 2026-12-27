@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=1798361536"><link rel="stylesheet" href="assets/admin.css?v=1798362935"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798362936"><script src="assets/cabinet.js?v=1798362936" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=1798364106"><link rel="stylesheet" href="assets/admin.css?v=1798364730"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798364730" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798365141"><script src="assets/demo.js?v=1798365141" defer></script><script src="assets/cabinet.js?v=1798365141" defer></script></head>
 <body class="cab">
 <header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
 <nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" aria-current="page">Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" >Настройки</a><a href="cabinet-access.html" >Доступ</a></nav>
 <main class="cab-main">
-<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются. Запишитесь на <a href="index.html#zapis">сайте</a>, и ваша запись появится в этом списке.</p>
 <h1>Записи</h1>
-<p class="msg">Пока стоят временные значения. Проверьте <a href="cabinet-services.html">длительность услуг</a> и <a href="cabinet-settings.html">рабочие часы</a>.</p><h2>понедельник, 11 января</h2><article class="visit confirmed">
+<p class="msg">Пока стоят временные значения. Проверьте <a href="cabinet-services.html">длительность услуг</a> и <a href="cabinet-settings.html">рабочие часы</a>.</p><p class="news" role="status"></p>
+<div id="list">
+<h2 data-date="2027-01-11">понедельник, 11 января</h2><article class="visit confirmed" data-id="1">
   <div class="visit-time"><b>11:00</b><span>до 13:00</span></div>
   <div class="visit-body">
     <p><strong>Пример: Анна</strong></p>
@@ -18,7 +20,7 @@
   <div class="visit-act">
         <details><summary>Отменить</summary><form method="post" class=""><input type="hidden" name="do" value="cancel"><input type="hidden" name="id" value="1"><button class="btn ghost small">Да, отменить визит</button></form></details>
   </div></article>
-<article class="visit confirmed">
+<article class="visit confirmed" data-id="2">
   <div class="visit-time"><b>14:00</b><span>до 17:00</span></div>
   <div class="visit-body">
     <p><strong>Пример: Мария</strong></p>
@@ -28,7 +30,7 @@
   <div class="visit-act">
         <details><summary>Отменить</summary><form method="post" class=""><input type="hidden" name="do" value="cancel"><input type="hidden" name="id" value="2"><button class="btn ghost small">Да, отменить визит</button></form></details>
   </div></article>
-<h2>вторник, 12 января</h2><article class="visit confirmed">
+<h2 data-date="2027-01-12">вторник, 12 января</h2><article class="visit confirmed" data-id="3">
   <div class="visit-time"><b>12:00</b><span>до 14:00</span></div>
   <div class="visit-body">
     <p><strong>Пример: Ольга</strong></p>
@@ -38,6 +40,7 @@
   <div class="visit-act">
         <details><summary>Отменить</summary><form method="post" class=""><input type="hidden" name="do" value="cancel"><input type="hidden" name="id" value="3"><button class="btn ghost small">Да, отменить визит</button></form></details>
   </div></article>
+</div>
 <p><a href="cabinet.html">Прошедшие записи</a></p>
 </main>
 </body></html>

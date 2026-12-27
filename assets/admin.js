@@ -55,3 +55,33 @@ if (tone) {
   hex.addEventListener('input', () => { if (/^[0-9a-f]{6}$/i.test(hex.value)) hex.value = '#' + hex.value; typed(); });
   typed();
 }
+
+// Новые записи и отмены появляются в списке сами
+const list = document.querySelector('#list[data-live]');
+if (list) {
+  const ids = (box) => [...box.querySelectorAll('[data-id]')].map((v) => v.dataset.id);
+  let seen = list.innerHTML;
+  const update = async () => {
+    if (document.hidden) return;
+    let page;
+    try {
+      const res = await fetch('admin.php?tab=bookings', { cache: 'no-store' });
+      if (!res.ok) return;
+      page = new DOMParser().parseFromString(await res.text(), 'text/html');
+    } catch {
+      return;
+    }
+    const next = page.querySelector('#list');
+    if (!next) { location.reload(); return; } // вход закончился
+    // Пока мастер работает с кнопками в списке, его не трогаем: обновим в следующий раз
+    if (next.innerHTML === seen || list.querySelector('details[open]') || list.contains(document.activeElement)) return;
+    const old = new Set(ids(list));
+    const fresh = ids(next).filter((id) => !old.has(id));
+    seen = next.innerHTML;
+    list.replaceChildren(...next.childNodes);
+    for (const id of fresh) list.querySelector(`[data-id="${id}"]`).classList.add('fresh');
+    document.querySelector('.news').textContent = fresh.length > 1 ? `Новых записей: ${fresh.length}` : fresh.length ? 'Новая запись' : 'Список обновился';
+  };
+  setInterval(update, 15000);
+  document.addEventListener('visibilitychange', update);
+}
