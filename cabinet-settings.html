@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=1798361536"><link rel="stylesheet" href="assets/admin.css?v=1798361536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798361697"><script src="assets/cabinet.js?v=1798361697" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=1798361536"><link rel="stylesheet" href="assets/admin.css?v=1798362935"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798362936"><script src="assets/cabinet.js?v=1798362936" defer></script></head>
 <body class="cab">
 <header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
 <nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" aria-current="page">Настройки</a><a href="cabinet-access.html" >Доступ</a></nav>
@@ -25,5 +25,9 @@
   <div class="two contact-fields"><div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" value="+7 900 000-00-00" aria-describedby="phone-tip" inputmode="tel"><p class="hint" id="phone-tip">Номер для звонков</p></div><div class="field"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" value="+7 900 000-00-00" aria-describedby="whatsapp-tip" inputmode="tel"><p class="hint" id="whatsapp-tip">Номер телефона</p></div><div class="field"><label for="vk">ВКонтакте</label><input id="vk" name="vk" value="primer" aria-describedby="vk-tip" autocapitalize="off" spellcheck="false"><p class="hint" id="vk-tip">Ссылка или имя страницы</p></div><div class="field"><label for="telegram">Telegram</label><input id="telegram" name="telegram" value="primer" aria-describedby="telegram-tip" autocapitalize="off" spellcheck="false"><p class="hint" id="telegram-tip">Ссылка или имя</p></div><div class="field"><label for="max">MAX</label><input id="max" name="max" value="u/primer" aria-describedby="max-tip" autocapitalize="off" spellcheck="false"><p class="hint" id="max-tip">Ссылка на профиль из приложения, по номеру MAX не открывается</p></div><div class="field"><label for="photoblog">Фотоблог</label><input id="photoblog" name="photoblog" value="primer" aria-describedby="photoblog-tip" autocapitalize="off" spellcheck="false"><p class="hint" id="photoblog-tip">Страница в «нельзяграме»: ссылка или имя</p></div><div class="field"><label for="address">Адрес</label><input id="address" name="address" value="Адрес студии для примера" aria-describedby="address-tip" autocapitalize="off" spellcheck="false"><p class="hint" id="address-tip">Как вас найти</p></div></div>
   <button class="btn">Сохранить настройки</button>
 </form>
+<section id="notify" class="notify"><h2>Уведомления в MAX</h2>
+<p>Новые записи и отмены приходят вам в MAX.</p>
+<div class="row"><form method="post" class=""><input type="hidden" name="do" value="max_test"><button class="btn">Прислать проверочное</button></form><form method="post" class=""><input type="hidden" name="do" value="max_off"><button class="link">Отключить</button></form></div>
+</section>
 </main>
 </body></html>
