@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#f5eedb">
 <link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/tenor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1798364106">
+<link rel="stylesheet" href="assets/site.css?v=1798366615">
 <script src="assets/mix.js?v=1798357394" defer></script>
 <script src="assets/motion.js?v=1798357394" defer></script>
-<script src="assets/demo.js?v=1798365141" defer></script>
-<script src="assets/booking.js?v=1798365141" defer></script>
+<script src="assets/demo.js?v=1798366666" defer></script>
+<script src="assets/booking.js?v=1798366666" defer></script>
 </head>
 <body>
 <div class="roses" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -51,12 +51,12 @@
 
     <form class="tryon" id="tryon" hidden>
       <h2>Примерьте форму и&nbsp;цвет</h2>
-            <fieldset class="chips"><legend>Форма: <b id="shape-name">Квадрат</b></legend><label><input type="radio" id="shape-square" name="shape" value="square" checked><span>Квадрат</span></label><label><input type="radio" id="shape-oval" name="shape" value="oval" ><span>Овал</span></label><label><input type="radio" id="shape-ballerina" name="shape" value="ballerina" ><span>Балерина</span></label><label><input type="radio" id="shape-round" name="shape" value="round" ><span>Круглая</span></label>        <button type="button" class="all" popovertarget="all-shape">Все формы</button>
-      </fieldset>
-            <fieldset class="chips"><legend>Покрытие: <b id="finish-name">Однотон</b></legend><label><input type="radio" id="finish-plain" name="finish" value="plain" checked><span>Однотон</span></label><label><input type="radio" id="finish-french" name="finish" value="french" ><span>Френч</span></label><label><input type="radio" id="finish-chrome" name="finish" value="chrome" ><span>Втирка</span></label>        <button type="button" class="all" popovertarget="all-finish">Все покрытия</button>
-      </fieldset>
-            <fieldset class="colors"><legend>Цвет: <b id="color-name">Пудровый</b></legend><label title="Пудровый"><input type="radio" name="color" value="#d4a3a1" checked><span></span><span class="vh">Пудровый</span></label><label title="Молочный"><input type="radio" name="color" value="#ebe1d0" ><span></span><span class="vh">Молочный</span></label><label title="Бежевый"><input type="radio" name="color" value="#cfb08c" ><span></span><span class="vh">Бежевый</span></label><label title="Пыльная роза"><input type="radio" name="color" value="#a07b73" ><span></span><span class="vh">Пыльная роза</span></label><label title="Шалфей"><input type="radio" name="color" value="#929778" ><span></span><span class="vh">Шалфей</span></label><label title="Зелёный"><input type="radio" name="color" value="#56664a" ><span></span><span class="vh">Зелёный</span></label>        <button type="button" class="all" popovertarget="palette"><i aria-hidden="true"></i>Все цвета</button>
-      </fieldset>
+            <div class="chips" role="group" aria-labelledby="shape-legend"><p class="legend" id="shape-legend">Форма: <b id="shape-name">Квадрат</b></p><label><input type="radio" id="shape-square" name="shape" value="square" checked><span>Квадрат</span></label><label><input type="radio" id="shape-oval" name="shape" value="oval" ><span>Овал</span></label><label><input type="radio" id="shape-ballerina" name="shape" value="ballerina" ><span>Балерина</span></label><label><input type="radio" id="shape-round" name="shape" value="round" ><span>Круглая</span></label>        <button type="button" class="all" popovertarget="all-shape">Все формы</button>
+      </div>
+            <div class="chips" role="group" aria-labelledby="finish-legend"><p class="legend" id="finish-legend">Покрытие: <b id="finish-name">Однотон</b></p><label><input type="radio" id="finish-plain" name="finish" value="plain" checked><span>Однотон</span></label><label><input type="radio" id="finish-french" name="finish" value="french" ><span>Френч</span></label><label><input type="radio" id="finish-chrome" name="finish" value="chrome" ><span>Втирка</span></label>        <button type="button" class="all" popovertarget="all-finish">Все покрытия</button>
+      </div>
+            <div class="colors" role="group" aria-labelledby="color-legend"><p class="legend" id="color-legend">Цвет: <b id="color-name">Пудровый</b></p><label title="Пудровый"><input type="radio" name="color" value="#d4a3a1" checked><span></span><span class="vh">Пудровый</span></label><label title="Молочный"><input type="radio" name="color" value="#ebe1d0" ><span></span><span class="vh">Молочный</span></label><label title="Бежевый"><input type="radio" name="color" value="#cfb08c" ><span></span><span class="vh">Бежевый</span></label><label title="Пыльная роза"><input type="radio" name="color" value="#a07b73" ><span></span><span class="vh">Пыльная роза</span></label><label title="Шалфей"><input type="radio" name="color" value="#929778" ><span></span><span class="vh">Шалфей</span></label><label title="Зелёный"><input type="radio" name="color" value="#56664a" ><span></span><span class="vh">Зелёный</span></label>        <button type="button" class="all" popovertarget="palette"><i aria-hidden="true"></i>Все цвета</button>
+      </div>
       <div class="palette" id="palette" popover role="dialog" aria-labelledby="palette-name">
         <div class="palette-top"><h3 id="palette-name">Все цвета</h3><button type="button" class="btn small" popovertarget="palette" popovertargetaction="hide">Готово</button></div>
         <div class="palette-list shades">
