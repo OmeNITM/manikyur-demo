@@ -247,8 +247,8 @@ function setWish(text) {
 $('wish').querySelector('button').addEventListener('click', () => setWish(''));
 $('tryon').addEventListener('submit', (e) => {
   e.preventDefault();
-  const label = (name) => $('tryon').querySelector(`[name=${name}]:checked`).closest('label').textContent.trim().toLowerCase();
-  setWish(`Форма ${label('shape')}, ${label('finish')}, цвет ${label('color')}`);
+  const label = (name) => $('tryon').querySelector(`[name=${name}]:checked`).closest('label').textContent.trim();
+  setWish(`Форма ${label('shape').toLowerCase()}, ${label('finish').toLowerCase()}, цвет ${label('color').replace(/^./, (c) => c.toLowerCase())}`);
   jump($('zapis'), e.submitter);
 });
 

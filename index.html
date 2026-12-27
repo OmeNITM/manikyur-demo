@@ -9,10 +9,11 @@
 <meta name="theme-color" content="#f5eedb">
 <link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/tenor-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1798285533">
-<script src="assets/motion.js?v=1798285232" defer></script>
-<script src="assets/demo.js?v=1798286351" defer></script>
-<script src="assets/booking.js?v=1798286351" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=1798324376">
+<script src="assets/mix.js?v=1798357394" defer></script>
+<script src="assets/motion.js?v=1798357394" defer></script>
+<script src="assets/demo.js?v=1798359733" defer></script>
+<script src="assets/booking.js?v=1798359733" defer></script>
 </head>
 <body>
 <div class="roses" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -34,7 +35,7 @@
       <img src="assets/mood-3.webp?v=1798281595" alt="" width="1400" height="1073" loading="lazy">
       <a class="soon" href="#zapis"><b>Онлайн-запись</b></a>
     </div>
-    <canvas id="scene" aria-hidden="true" data-src="assets/scene.js?v=1798285232" data-name="Виктория" data-poster="assets/bottle-rose.webp?v=1798281669"></canvas>
+    <canvas id="scene" aria-hidden="true" data-src="assets/scene.js?v=1798319506" data-name="Виктория" data-poster="assets/bottle-rose.webp?v=1798281669"></canvas>
 
     <div class="words">
             <h1 class="word on"><span>Маникюр</span> <span>и&nbsp;педикюр</span></h1>
@@ -42,18 +43,44 @@
             <p class="word "><span>Дизайн</span> <span>и&nbsp;френч</span></p>
           </div>
         <div class="tiles">
-            <button type="button" class="on" data-work="3" aria-label="Открыть фото работы"><img src="photos/8083bac70501d8744a48835b.jpg" alt="" width="1500" height="1842"><span class="sample">Фото для примера</span></button>
-            <button type="button" class="" data-work="2" aria-label="Открыть фото работы"><img src="photos/d409c3e99c3576e64eca963b.jpg" alt="" width="1500" height="1393"><span class="sample">Фото для примера</span></button>
-            <button type="button" class="" data-work="1" aria-label="Открыть фото работы"><img src="photos/dc42bd6142206afa77b08e98.jpg" alt="" width="1500" height="1425"><span class="sample">Фото для примера</span></button>
+            <button type="button" class="on" data-work="6" aria-label="Открыть фото работы"><img src="photos/f7a556eb8a7bc1d56814ddae.webp" alt="" width="626" height="782"></button>
+            <button type="button" class="" data-work="12" aria-label="Открыть фото работы"><img src="photos/d569380d1f69f1ed1de1bd10.webp" alt="" width="626" height="782"></button>
+            <button type="button" class="" data-work="14" aria-label="Открыть фото работы"><img src="photos/8a3be9e2d0c5008a26f32c7c.webp" alt="" width="628" height="785"></button>
           </div>
         <button type="button" class="pause" id="pause" hidden><span class="vh">Остановить движение</span></button>
 
     <form class="tryon" id="tryon" hidden>
       <h2>Примерьте форму и&nbsp;цвет</h2>
-      <fieldset class="chips"><legend>Форма</legend><label><input type="radio" name="shape" value="almond" checked><span>Миндаль</span></label><label><input type="radio" name="shape" value="oval" ><span>Овал</span></label><label><input type="radio" name="shape" value="square" ><span>Квадрат</span></label><label><input type="radio" name="shape" value="ballerina" ><span>Балерина</span></label><label><input type="radio" name="shape" value="round" ><span>Круглая</span></label></fieldset>
-      <fieldset class="chips"><legend>Покрытие</legend><label><input type="radio" name="finish" value="plain" checked><span>Однотон</span></label><label><input type="radio" name="finish" value="french" ><span>Френч</span></label><label><input type="radio" name="finish" value="chrome" ><span>Втирка</span></label></fieldset>
-      <fieldset class="colors"><legend>Цвет</legend><label><input type="radio" name="color" value="#d4a3a1" checked><span class="cd4a3a1"></span><span class="vh">Пудровый</span></label><label><input type="radio" name="color" value="#ebe1d0" ><span class="cebe1d0"></span><span class="vh">Молочный</span></label><label><input type="radio" name="color" value="#cfb08c" ><span class="ccfb08c"></span><span class="vh">Бежевый</span></label><label><input type="radio" name="color" value="#a07b73" ><span class="ca07b73"></span><span class="vh">Пыльная роза</span></label><label><input type="radio" name="color" value="#929778" ><span class="c929778"></span><span class="vh">Шалфей</span></label><label><input type="radio" name="color" value="#56664a" ><span class="c56664a"></span><span class="vh">Зелёный</span></label></fieldset>
-      <button class="btn line">Записаться с&nbsp;такой формой</button>
+            <fieldset class="chips"><legend>Форма: <b id="shape-name">Квадрат</b></legend><label><input type="radio" id="shape-square" name="shape" value="square" checked><span>Квадрат</span></label><label><input type="radio" id="shape-oval" name="shape" value="oval" ><span>Овал</span></label><label><input type="radio" id="shape-ballerina" name="shape" value="ballerina" ><span>Балерина</span></label><label><input type="radio" id="shape-round" name="shape" value="round" ><span>Круглая</span></label>        <button type="button" class="all" popovertarget="all-shape">Все формы</button>
+      </fieldset>
+            <fieldset class="chips"><legend>Покрытие: <b id="finish-name">Однотон</b></legend><label><input type="radio" id="finish-plain" name="finish" value="plain" checked><span>Однотон</span></label><label><input type="radio" id="finish-french" name="finish" value="french" ><span>Френч</span></label><label><input type="radio" id="finish-chrome" name="finish" value="chrome" ><span>Втирка</span></label>        <button type="button" class="all" popovertarget="all-finish">Все покрытия</button>
+      </fieldset>
+            <fieldset class="colors"><legend>Цвет: <b id="color-name">Пудровый</b></legend><label title="Пудровый"><input type="radio" name="color" value="#d4a3a1" checked><span></span><span class="vh">Пудровый</span></label><label title="Молочный"><input type="radio" name="color" value="#ebe1d0" ><span></span><span class="vh">Молочный</span></label><label title="Бежевый"><input type="radio" name="color" value="#cfb08c" ><span></span><span class="vh">Бежевый</span></label><label title="Пыльная роза"><input type="radio" name="color" value="#a07b73" ><span></span><span class="vh">Пыльная роза</span></label><label title="Шалфей"><input type="radio" name="color" value="#929778" ><span></span><span class="vh">Шалфей</span></label><label title="Зелёный"><input type="radio" name="color" value="#56664a" ><span></span><span class="vh">Зелёный</span></label>        <button type="button" class="all" popovertarget="palette"><i aria-hidden="true"></i>Все цвета</button>
+      </fieldset>
+      <div class="palette" id="palette" popover role="dialog" aria-labelledby="palette-name">
+        <div class="palette-top"><h3 id="palette-name">Все цвета</h3><button type="button" class="btn small" popovertarget="palette" popovertargetaction="hide">Готово</button></div>
+        <div class="palette-list shades">
+        <div class="tones" role="radiogroup" aria-label="Гамма"><label title="Нюд"><input type="radio" name="tone" form="none"><span></span><span class="vh">Нюд</span></label><label title="Розовые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Розовые</span></label><label title="Красные"><input type="radio" name="tone" form="none"><span></span><span class="vh">Красные</span></label><label title="Винные"><input type="radio" name="tone" form="none"><span></span><span class="vh">Винные</span></label><label title="Оранжевые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Оранжевые</span></label><label title="Жёлтые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Жёлтые</span></label><label title="Зелёные"><input type="radio" name="tone" form="none"><span></span><span class="vh">Зелёные</span></label><label title="Голубые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Голубые</span></label><label title="Синие"><input type="radio" name="tone" form="none"><span></span><span class="vh">Синие</span></label><label title="Фиолетовые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Фиолетовые</span></label><label title="Коричневые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Коричневые</span></label><label title="Серые"><input type="radio" name="tone" form="none"><span></span><span class="vh">Серые</span></label><label title="Белые, чёрные и металлик"><input type="radio" name="tone" form="none"><span></span><span class="vh">Белые, чёрные и металлик</span></label><label title="Свой оттенок"><input type="radio" name="tone" form="none"><span></span><span class="vh">Свой оттенок</span></label></div>
+        <fieldset><legend>Нюд</legend><label title="Фарфор"><input type="radio" name="color" value="#f5ddd3" ><span></span><span class="name">Фарфор</span></label><label title="Сливочный"><input type="radio" name="color" value="#e0cdbe" ><span></span><span class="name">Сливочный</span></label><label title="Персиковый нюд"><input type="radio" name="color" value="#ebc9b1" ><span></span><span class="name">Персиковый нюд</span></label><label title="Песочный"><input type="radio" name="color" value="#dbc7bd" ><span></span><span class="name">Песочный</span></label><label title="Телесный"><input type="radio" name="color" value="#e3bda6" ><span></span><span class="name">Телесный</span></label><label title="Карамельный нюд"><input type="radio" name="color" value="#d4a999" ><span></span><span class="name">Карамельный нюд</span></label><label title="Капучино"><input type="radio" name="color" value="#bfa48f" ><span></span><span class="name">Капучино</span></label><label title="Тёплый беж"><input type="radio" name="color" value="#c9967c" ><span></span><span class="name">Тёплый беж</span></label></fieldset><fieldset><legend>Розовые</legend><label title="Нежно-розовый"><input type="radio" name="color" value="#f6e0e2" ><span></span><span class="name">Нежно-розовый</span></label><label title="Зефирный"><input type="radio" name="color" value="#f7c0cc" ><span></span><span class="name">Зефирный</span></label><label title="Розовый"><input type="radio" name="color" value="#f09eb5" ><span></span><span class="name">Розовый</span></label><label title="Ярко-розовый"><input type="radio" name="color" value="#ff60a3" ><span></span><span class="name">Ярко-розовый</span></label><label title="Пион"><input type="radio" name="color" value="#f26d97" ><span></span><span class="name">Пион</span></label><label title="Розовое дерево"><input type="radio" name="color" value="#d58497" ><span></span><span class="name">Розовое дерево</span></label><label title="Малиновый"><input type="radio" name="color" value="#dc4f82" ><span></span><span class="name">Малиновый</span></label><label title="Фуксия"><input type="radio" name="color" value="#dd3e88" ><span></span><span class="name">Фуксия</span></label></fieldset><fieldset><legend>Красные</legend><label title="Алый"><input type="radio" name="color" value="#dd5349" ><span></span><span class="name">Алый</span></label><label title="Арбузный"><input type="radio" name="color" value="#e13453" ><span></span><span class="name">Арбузный</span></label><label title="Красный"><input type="radio" name="color" value="#ce2e2b" ><span></span><span class="name">Красный</span></label><label title="Кирпичный"><input type="radio" name="color" value="#b5342f" ><span></span><span class="name">Кирпичный</span></label><label title="Классический красный"><input type="radio" name="color" value="#b81b30" ><span></span><span class="name">Классический красный</span></label><label title="Рубиновый"><input type="radio" name="color" value="#ad0623" ><span></span><span class="name">Рубиновый</span></label><label title="Гранатовый"><input type="radio" name="color" value="#911b23" ><span></span><span class="name">Гранатовый</span></label><label title="Неоновый красный"><input type="radio" name="color" value="#ff3b30" ><span></span><span class="name">Неоновый красный</span></label></fieldset><fieldset><legend>Винные</legend><label title="Марсала"><input type="radio" name="color" value="#964f4c" ><span></span><span class="name">Марсала</span></label><label title="Брусничный"><input type="radio" name="color" value="#99435a" ><span></span><span class="name">Брусничный</span></label><label title="Ягодный"><input type="radio" name="color" value="#97284f" ><span></span><span class="name">Ягодный</span></label><label title="Бордовый"><input type="radio" name="color" value="#7d1624" ><span></span><span class="name">Бордовый</span></label><label title="Сливовый"><input type="radio" name="color" value="#5d2a3d" ><span></span><span class="name">Сливовый</span></label><label title="Винный"><input type="radio" name="color" value="#6b0519" ><span></span><span class="name">Винный</span></label><label title="Спелая вишня"><input type="radio" name="color" value="#551225" ><span></span><span class="name">Спелая вишня</span></label><label title="Тёмная вишня"><input type="radio" name="color" value="#36191f" ><span></span><span class="name">Тёмная вишня</span></label></fieldset><fieldset><legend>Оранжевые</legend><label title="Светлый персик"><input type="radio" name="color" value="#ffd5bd" ><span></span><span class="name">Светлый персик</span></label><label title="Персиковый"><input type="radio" name="color" value="#fbb295" ><span></span><span class="name">Персиковый</span></label><label title="Абрикосовый"><input type="radio" name="color" value="#ffa94d" ><span></span><span class="name">Абрикосовый</span></label><label title="Лососевый"><input type="radio" name="color" value="#ff867b" ><span></span><span class="name">Лососевый</span></label><label title="Коралловый"><input type="radio" name="color" value="#ff7844" ><span></span><span class="name">Коралловый</span></label><label title="Оранжевый"><input type="radio" name="color" value="#f58220" ><span></span><span class="name">Оранжевый</span></label><label title="Огненный"><input type="radio" name="color" value="#e95534" ><span></span><span class="name">Огненный</span></label><label title="Терракотовый"><input type="radio" name="color" value="#cc5f3b" ><span></span><span class="name">Терракотовый</span></label></fieldset><fieldset><legend>Жёлтые</legend><label title="Ванильный"><input type="radio" name="color" value="#fdf5ba" ><span></span><span class="name">Ванильный</span></label><label title="Банановый"><input type="radio" name="color" value="#fbe27a" ><span></span><span class="name">Банановый</span></label><label title="Лимонный"><input type="radio" name="color" value="#ffe033" ><span></span><span class="name">Лимонный</span></label><label title="Шампань"><input type="radio" name="color" value="#e5d59e" ><span></span><span class="name">Шампань</span></label><label title="Солнечный"><input type="radio" name="color" value="#ffc72c" ><span></span><span class="name">Солнечный</span></label><label title="Медовый"><input type="radio" name="color" value="#e5a822" ><span></span><span class="name">Медовый</span></label><label title="Горчичный"><input type="radio" name="color" value="#c98f1d" ><span></span><span class="name">Горчичный</span></label><label title="Неоновый жёлтый"><input type="radio" name="color" value="#e6f23a" ><span></span><span class="name">Неоновый жёлтый</span></label></fieldset><fieldset><legend>Зелёные</legend><label title="Мятный крем"><input type="radio" name="color" value="#e2e9db" ><span></span><span class="name">Мятный крем</span></label><label title="Мятный"><input type="radio" name="color" value="#a9d8b8" ><span></span><span class="name">Мятный</span></label><label title="Лайм"><input type="radio" name="color" value="#b6cf3f" ><span></span><span class="name">Лайм</span></label><label title="Травяной"><input type="radio" name="color" value="#4f9d62" ><span></span><span class="name">Травяной</span></label><label title="Оливковый"><input type="radio" name="color" value="#6d7a3a" ><span></span><span class="name">Оливковый</span></label><label title="Изумрудный"><input type="radio" name="color" value="#1f7a4d" ><span></span><span class="name">Изумрудный</span></label><label title="Малахитовый"><input type="radio" name="color" value="#1d654f" ><span></span><span class="name">Малахитовый</span></label><label title="Тёмный лес"><input type="radio" name="color" value="#1e3b2c" ><span></span><span class="name">Тёмный лес</span></label></fieldset><fieldset><legend>Голубые</legend><label title="Ледяной"><input type="radio" name="color" value="#ccecef" ><span></span><span class="name">Ледяной</span></label><label title="Нежно-голубой"><input type="radio" name="color" value="#b8cedf" ><span></span><span class="name">Нежно-голубой</span></label><label title="Тиффани"><input type="radio" name="color" value="#68ced1" ><span></span><span class="name">Тиффани</span></label><label title="Голубой"><input type="radio" name="color" value="#7fc4e8" ><span></span><span class="name">Голубой</span></label><label title="Бирюзовый"><input type="radio" name="color" value="#46b1a7" ><span></span><span class="name">Бирюзовый</span></label><label title="Небесный"><input type="radio" name="color" value="#4aa8d8" ><span></span><span class="name">Небесный</span></label><label title="Морская волна"><input type="radio" name="color" value="#148a8a" ><span></span><span class="name">Морская волна</span></label><label title="Петроль"><input type="radio" name="color" value="#01565f" ><span></span><span class="name">Петроль</span></label></fieldset><fieldset><legend>Синие</legend><label title="Барвинок"><input type="radio" name="color" value="#a2bff1" ><span></span><span class="name">Барвинок</span></label><label title="Васильковый"><input type="radio" name="color" value="#6189cf" ><span></span><span class="name">Васильковый</span></label><label title="Джинсовый"><input type="radio" name="color" value="#5b7390" ><span></span><span class="name">Джинсовый</span></label><label title="Синий"><input type="radio" name="color" value="#3a66c4" ><span></span><span class="name">Синий</span></label><label title="Кобальтовый"><input type="radio" name="color" value="#1b489b" ><span></span><span class="name">Кобальтовый</span></label><label title="Сапфировый"><input type="radio" name="color" value="#002d76" ><span></span><span class="name">Сапфировый</span></label><label title="Тёмно-синий"><input type="radio" name="color" value="#15224f" ><span></span><span class="name">Тёмно-синий</span></label><label title="Полночь"><input type="radio" name="color" value="#09152b" ><span></span><span class="name">Полночь</span></label></fieldset><fieldset><legend>Фиолетовые</legend><label title="Лавандовый крем"><input type="radio" name="color" value="#dfe1ee" ><span></span><span class="name">Лавандовый крем</span></label><label title="Лавандовый"><input type="radio" name="color" value="#c9b5e3" ><span></span><span class="name">Лавандовый</span></label><label title="Сиреневый"><input type="radio" name="color" value="#a98ad2" ><span></span><span class="name">Сиреневый</span></label><label title="Пыльная сирень"><input type="radio" name="color" value="#a76c9f" ><span></span><span class="name">Пыльная сирень</span></label><label title="Аметистовый"><input type="radio" name="color" value="#8351b4" ><span></span><span class="name">Аметистовый</span></label><label title="Фиолетовый"><input type="radio" name="color" value="#6a35a5" ><span></span><span class="name">Фиолетовый</span></label><label title="Виноградный"><input type="radio" name="color" value="#4b2178" ><span></span><span class="name">Виноградный</span></label><label title="Баклажановый"><input type="radio" name="color" value="#29143d" ><span></span><span class="name">Баклажановый</span></label></fieldset><fieldset><legend>Коричневые</legend><label title="Латте"><input type="radio" name="color" value="#c49a7a" ><span></span><span class="name">Латте</span></label><label title="Карамельный"><input type="radio" name="color" value="#a8744f" ><span></span><span class="name">Карамельный</span></label><label title="Какао"><input type="radio" name="color" value="#946f69" ><span></span><span class="name">Какао</span></label><label title="Мокко"><input type="radio" name="color" value="#825a4e" ><span></span><span class="name">Мокко</span></label><label title="Корица"><input type="radio" name="color" value="#8a5638" ><span></span><span class="name">Корица</span></label><label title="Шоколадный"><input type="radio" name="color" value="#654838" ><span></span><span class="name">Шоколадный</span></label><label title="Горький шоколад"><input type="radio" name="color" value="#51301f" ><span></span><span class="name">Горький шоколад</span></label><label title="Эспрессо"><input type="radio" name="color" value="#382622" ><span></span><span class="name">Эспрессо</span></label></fieldset><fieldset><legend>Серые</legend><label title="Жемчужный"><input type="radio" name="color" value="#edeceb" ><span></span><span class="name">Жемчужный</span></label><label title="Светло-серый"><input type="radio" name="color" value="#cccccc" ><span></span><span class="name">Светло-серый</span></label><label title="Серый"><input type="radio" name="color" value="#b7b1b2" ><span></span><span class="name">Серый</span></label><label title="Тауп"><input type="radio" name="color" value="#bbaf9f" ><span></span><span class="name">Тауп</span></label><label title="Стальной"><input type="radio" name="color" value="#898d8c" ><span></span><span class="name">Стальной</span></label><label title="Пыльно-серый"><input type="radio" name="color" value="#907974" ><span></span><span class="name">Пыльно-серый</span></label><label title="Графитовый"><input type="radio" name="color" value="#5a5e63" ><span></span><span class="name">Графитовый</span></label><label title="Антрацитовый"><input type="radio" name="color" value="#32353e" ><span></span><span class="name">Антрацитовый</span></label></fieldset><fieldset><legend>Белые, чёрные и металлик</legend><label title="Белый"><input type="radio" name="color" value="#ffffff" ><span></span><span class="name">Белый</span></label><label title="Айвори"><input type="radio" name="color" value="#f2efe6" ><span></span><span class="name">Айвори</span></label><label title="Серебряный"><input type="radio" name="color" value="#c9ccd1" ><span></span><span class="name">Серебряный</span></label><label title="Золотой"><input type="radio" name="color" value="#d8b56a" ><span></span><span class="name">Золотой</span></label><label title="Розовое золото"><input type="radio" name="color" value="#dba58c" ><span></span><span class="name">Розовое золото</span></label><label title="Бронзовый"><input type="radio" name="color" value="#a5693f" ><span></span><span class="name">Бронзовый</span></label><label title="Мягкий чёрный"><input type="radio" name="color" value="#1e1d23" ><span></span><span class="name">Мягкий чёрный</span></label><label title="Чёрный"><input type="radio" name="color" value="#0d0d0d" ><span></span><span class="name">Чёрный</span></label></fieldset>        <div class="mine">
+          <label class="vh"><input type="radio" name="color" id="own" value="#d4a3a1" tabindex="-1"><span></span></label>
+          <span class="tip" id="own-tip"></span><p><b>Свой оттенок</b><span id="own-near"></span></p>
+          <label>Оттенок<input type="range" id="hue" max="360"></label>
+          <label>Насыщенность<input type="range" id="sat"></label>
+          <label>Светлота<input type="range" id="lit" min="5" max="97"></label>
+        </div>
+        </div>
+      </div>
+            <div class="palette" id="all-shape" popover role="dialog" aria-labelledby="all-shape-name">
+        <div class="palette-top"><h3 id="all-shape-name">Все формы</h3><button type="button" class="btn small" popovertarget="all-shape" popovertargetaction="hide">Готово</button></div>
+        <div class="palette-list kinds">
+        <fieldset><legend>На каждый день</legend><label for="shape-round"><span data-kind="round"><img src="assets/shape/round.webp" alt="" width="56" height="104" loading="lazy">Круглая</span></label><label for="shape-oval"><span data-kind="oval"><img src="assets/shape/oval.webp" alt="" width="56" height="104" loading="lazy">Овал</span></label><label ><input type="radio" name="shape" value="soft"><span data-kind="soft"><img src="assets/shape/soft.webp" alt="" width="56" height="104" loading="lazy">Мягкий квадрат</span></label><label for="shape-square"><span data-kind="square"><img src="assets/shape/square.webp" alt="" width="56" height="104" loading="lazy">Квадрат</span></label></fieldset><fieldset><legend>Длинные</legend><label for="shape-ballerina"><span data-kind="ballerina"><img src="assets/shape/ballerina.webp" alt="" width="56" height="104" loading="lazy">Балерина</span></label><label ><input type="radio" name="shape" value="stiletto"><span data-kind="stiletto"><img src="assets/shape/stiletto.webp" alt="" width="56" height="104" loading="lazy">Стилет</span></label><label ><input type="radio" name="shape" value="pipe"><span data-kind="pipe"><img src="assets/shape/pipe.webp" alt="" width="56" height="104" loading="lazy">Пайп</span></label></fieldset>        </div>
+      </div>
+            <div class="palette" id="all-finish" popover role="dialog" aria-labelledby="all-finish-name">
+        <div class="palette-top"><h3 id="all-finish-name">Все покрытия</h3><button type="button" class="btn small" popovertarget="all-finish" popovertargetaction="hide">Готово</button></div>
+        <div class="palette-list kinds">
+        <fieldset><legend>Гладкие</legend><label for="finish-plain"><span data-kind="plain"><img src="assets/finish/plain.webp" alt="" width="56" height="104" loading="lazy">Однотон</span></label><label ><input type="radio" name="finish" value="milky"><span data-kind="milky"><img src="assets/finish/milky.webp" alt="" width="56" height="104" loading="lazy">Молочное</span></label><label ><input type="radio" name="finish" value="jelly"><span data-kind="jelly"><img src="assets/finish/jelly.webp" alt="" width="56" height="104" loading="lazy">Желе</span></label><label ><input type="radio" name="finish" value="matte"><span data-kind="matte"><img src="assets/finish/matte.webp" alt="" width="56" height="104" loading="lazy">Матовое</span></label><label for="finish-french"><span data-kind="french"><img src="assets/finish/french.webp" alt="" width="56" height="104" loading="lazy">Френч</span></label><label ><input type="radio" name="finish" value="ombre"><span data-kind="ombre"><img src="assets/finish/ombre.webp" alt="" width="56" height="104" loading="lazy">Омбре</span></label></fieldset><fieldset><legend>С блеском</legend><label ><input type="radio" name="finish" value="shimmer"><span data-kind="shimmer"><img src="assets/finish/shimmer.webp" alt="" width="56" height="104" loading="lazy">Шиммер</span></label><label ><input type="radio" name="finish" value="glitter"><span data-kind="glitter"><img src="assets/finish/glitter.webp" alt="" width="56" height="104" loading="lazy">Блёстки</span></label><label ><input type="radio" name="finish" value="flakes"><span data-kind="flakes"><img src="assets/finish/flakes.webp" alt="" width="56" height="104" loading="lazy">Слюда</span></label><label ><input type="radio" name="finish" value="holo"><span data-kind="holo"><img src="assets/finish/holo.webp" alt="" width="56" height="104" loading="lazy">Голографик</span></label><label ><input type="radio" name="finish" value="chameleon"><span data-kind="chameleon"><img src="assets/finish/chameleon.webp" alt="" width="56" height="104" loading="lazy">Хамелеон</span></label><label ><input type="radio" name="finish" value="sugar"><span data-kind="sugar"><img src="assets/finish/sugar.webp" alt="" width="56" height="104" loading="lazy">Сахарное</span></label></fieldset><fieldset><legend>Втирка и магнит</legend><label for="finish-chrome"><span data-kind="chrome"><img src="assets/finish/chrome.webp" alt="" width="56" height="104" loading="lazy">Втирка</span></label><label ><input type="radio" name="finish" value="mirror"><span data-kind="mirror"><img src="assets/finish/mirror.webp" alt="" width="56" height="104" loading="lazy">Хром</span></label><label ><input type="radio" name="finish" value="cat"><span data-kind="cat"><img src="assets/finish/cat.webp" alt="" width="56" height="104" loading="lazy">Кошачий глаз</span></label><label ><input type="radio" name="finish" value="velvet"><span data-kind="velvet"><img src="assets/finish/velvet.webp" alt="" width="56" height="104" loading="lazy">Бархат</span></label></fieldset>        </div>
+      </div>
+            <button class="btn line">Записаться с&nbsp;такой формой</button>
     </form>
   </div>
 </section>
@@ -62,27 +89,104 @@
   <div class="track"><div class="fly">
     <h2>Работы</h2>
     <ul class="grid">
-            <li><button type="button" data-work="3"
-          data-src="photos/8083bac70501d8744a48835b.jpg" data-w="1500" data-h="1842"
-          data-title="" data-service="4" data-cat="manicure" data-sample="1"
-          data-name="Комплекс 3" data-price="2500 ₽, 3 ч">
-          <img src="photos/8083bac70501d8744a48835b.jpg" alt="Работа мастера, фото 1" width="1500" height="1842" loading="lazy">
-          <span class="cap">Комплекс 3 <b>2500 ₽</b></span>
-          <span class="sample">Фото для примера</span>        </button></li>
-            <li><button type="button" data-work="2"
-          data-src="photos/d409c3e99c3576e64eca963b.jpg" data-w="1500" data-h="1393"
-          data-title="" data-service="2" data-cat="manicure" data-sample="1"
-          data-name="Комплекс 1" data-price="1700 ₽, 2 ч">
-          <img src="photos/d409c3e99c3576e64eca963b.jpg" alt="Работа мастера, фото 2" width="1500" height="1393" loading="lazy">
-          <span class="cap">Комплекс 1 <b>1700 ₽</b></span>
-          <span class="sample">Фото для примера</span>        </button></li>
+            <li><button type="button" data-work="6"
+          data-src="photos/f7a556eb8a7bc1d56814ddae.webp" data-w="626" data-h="782"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/f7a556eb8a7bc1d56814ddae.webp" alt="Работа мастера, фото 1" width="626" height="782" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="12"
+          data-src="photos/d569380d1f69f1ed1de1bd10.webp" data-w="626" data-h="782"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/d569380d1f69f1ed1de1bd10.webp" alt="Работа мастера, фото 2" width="626" height="782" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="14"
+          data-src="photos/8a3be9e2d0c5008a26f32c7c.webp" data-w="628" data-h="785"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/8a3be9e2d0c5008a26f32c7c.webp" alt="Работа мастера, фото 3" width="628" height="785" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="7"
+          data-src="photos/ae025ae7dead865f88d03fe2.webp" data-w="628" data-h="785"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/ae025ae7dead865f88d03fe2.webp" alt="Работа мастера, фото 4" width="628" height="785" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="5"
+          data-src="photos/cd94e134f120ec622c7706d8.webp" data-w="580" data-h="725"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/cd94e134f120ec622c7706d8.webp" alt="Работа мастера, фото 5" width="580" height="725" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
             <li><button type="button" data-work="1"
-          data-src="photos/dc42bd6142206afa77b08e98.jpg" data-w="1500" data-h="1425"
-          data-title="" data-service="3" data-cat="manicure" data-sample="1"
-          data-name="Комплекс 2" data-price="2000 ₽, 2 ч 30 мин">
-          <img src="photos/dc42bd6142206afa77b08e98.jpg" alt="Работа мастера, фото 3" width="1500" height="1425" loading="lazy">
-          <span class="cap">Комплекс 2 <b>2000 ₽</b></span>
-          <span class="sample">Фото для примера</span>        </button></li>
+          data-src="photos/54c36552fc9b1c244da39e81.webp" data-w="533" data-h="666"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/54c36552fc9b1c244da39e81.webp" alt="Работа мастера, фото 6" width="533" height="666" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="2"
+          data-src="photos/f3dd228f334e487b738467cd.webp" data-w="500" data-h="625"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/f3dd228f334e487b738467cd.webp" alt="Работа мастера, фото 7" width="500" height="625" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="3"
+          data-src="photos/82f1d89b4ba2c1226ecc058d.webp" data-w="580" data-h="725"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/82f1d89b4ba2c1226ecc058d.webp" alt="Работа мастера, фото 8" width="580" height="725" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+      </ul></div></div><div class="wrap"><div><ul class="grid more">      <li><button type="button" data-work="4"
+          data-src="photos/44979b8e4a8891d3197c27e7.webp" data-w="586" data-h="732"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/44979b8e4a8891d3197c27e7.webp" alt="Работа мастера, фото 9" width="586" height="732" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="8"
+          data-src="photos/a22955c7664ce8dc1885f8cb.webp" data-w="600" data-h="750"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/a22955c7664ce8dc1885f8cb.webp" alt="Работа мастера, фото 10" width="600" height="750" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="9"
+          data-src="photos/993f8762375ceedf943286b3.webp" data-w="500" data-h="625"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/993f8762375ceedf943286b3.webp" alt="Работа мастера, фото 11" width="500" height="625" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="10"
+          data-src="photos/8d3ec01cadaade8e2033c0c2.webp" data-w="616" data-h="770"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/8d3ec01cadaade8e2033c0c2.webp" alt="Работа мастера, фото 12" width="616" height="770" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="11"
+          data-src="photos/1b88b398e619def8cded5d19.webp" data-w="568" data-h="710"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/1b88b398e619def8cded5d19.webp" alt="Работа мастера, фото 13" width="568" height="710" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
+            <li><button type="button" data-work="13"
+          data-src="photos/3f21a4e5e777795a8025ff8b.webp" data-w="576" data-h="720"
+          data-title="" data-service="" data-cat="" data-sample=""
+          data-name="" data-price="">
+          <img src="photos/3f21a4e5e777795a8025ff8b.webp" alt="Работа мастера, фото 14" width="576" height="720" loading="lazy">
+          <span class="cap"></span>
+                  </button></li>
           </ul>
   </div></div>
 </section>
@@ -92,7 +196,7 @@
         <h2>Маникюр</h2>
     <div class="sets">
             <article>
-        <div class="arch t0"><div class="arch-in"><img src="photos/d409c3e99c3576e64eca963b.jpg" alt="" width="1500" height="1393" loading="lazy"><span class="sample">Фото для примера</span></div><img class="vial " src="assets/bottle-rose.webp?v=1798281669" alt="" width="440" height="1114" loading="lazy"></div>
+        <div class="arch t0"><img class="vial mid" src="assets/bottle-rose.webp?v=1798281669" alt="" width="440" height="1114" loading="lazy"></div>
         <div class="about">
           <h3>Комплекс 1</h3>
           <p>Для ногтей, которым не нужно восстановление</p>          <ul><li>Снятие моего покрытия</li><li>Маникюр</li><li>Укрепление гелем</li><li>Однотонное покрытие</li><li>Ремонт 1–2 ногтей</li><li>Лёгкий дизайн</li></ul>
@@ -100,7 +204,7 @@
           <a class="btn line" href="#zapis" data-pick="2" data-kind="manicure" aria-label="Выбрать: Комплекс 1">Выбрать</a>        </div>
       </article>
             <article>
-        <div class="arch t1"><div class="arch-in"><img src="photos/dc42bd6142206afa77b08e98.jpg" alt="" width="1500" height="1425" loading="lazy"><span class="sample">Фото для примера</span></div><img class="vial " src="assets/bottle-green.webp?v=1798281671" alt="" width="440" height="1114" loading="lazy"></div>
+        <div class="arch t1"><img class="vial mid" src="assets/bottle-green.webp?v=1798281671" alt="" width="440" height="1114" loading="lazy"></div>
         <div class="about">
           <h3>Комплекс 2</h3>
           <p>Для ногтей, которым нужно восстановление и дизайн</p>          <ul><li>Снятие моего покрытия</li><li>Маникюр</li><li>Восстановление архитектуры</li><li>Однотонное покрытие</li><li>Ремонт, достраивание углов</li></ul>
@@ -108,7 +212,7 @@
           <a class="btn line" href="#zapis" data-pick="3" data-kind="manicure" aria-label="Выбрать: Комплекс 2">Выбрать</a>        </div>
       </article>
             <article>
-        <div class="arch t2"><div class="arch-in"><img src="photos/8083bac70501d8744a48835b.jpg" alt="" width="1500" height="1842" loading="lazy"><span class="sample">Фото для примера</span></div><img class="vial " src="assets/bottle-milk.webp?v=1798281673" alt="" width="440" height="1114" loading="lazy"></div>
+        <div class="arch t2"><img class="vial mid" src="assets/bottle-milk.webp?v=1798281673" alt="" width="440" height="1114" loading="lazy"></div>
         <div class="about">
           <h3>Комплекс 3</h3>
           <p>Наращивание ногтей</p>          <ul><li>Маникюр</li><li>Наращивание гелем любой длины</li><li>Однотонное покрытие</li><li>Дизайн 2–3 ногтей, втирка, слайдер или стемпинг</li></ul>
@@ -126,7 +230,7 @@
         <h2 class="second">Педикюр</h2>
     <table>
       <thead><tr><td></td><th scope="col">Без покрытия</th><th scope="col">С&nbsp;покрытием</th></tr></thead>
-      <tbody><tr><th scope="row">Педикюр</th><td><a class="cell" href="#zapis" data-pick="5" data-kind="pedicure" aria-label="Выбрать: Педикюр без покрытия, 1700 ₽">1700 ₽</a></td><td><a class="cell" href="#zapis" data-pick="6" data-kind="pedicure" aria-label="Выбрать: Педикюр с покрытием, 2000 ₽">2000 ₽</a></td></tr><tr><th scope="row">Сложный педикюр</th><td><a class="cell" href="#zapis" data-pick="7" data-kind="pedicure" aria-label="Выбрать: Сложный педикюр без покрытия, 2000 ₽">2000 ₽</a></td><td><a class="cell" href="#zapis" data-pick="8" data-kind="pedicure" aria-label="Выбрать: Сложный педикюр с покрытием, 2300 ₽">2300 ₽</a></td></tr><tr><th scope="row">Только пальчики</th><td><a class="cell" href="#zapis" data-pick="9" data-kind="pedicure" aria-label="Выбрать: Только пальчики, 800 ₽">800 ₽</a></td><td><a class="cell" href="#zapis" data-pick="10" data-kind="pedicure" aria-label="Выбрать: Только пальчики с покрытием, 1300 ₽">1300 ₽</a></td></tr></tbody>
+      <tbody><tr><th scope="row">Педикюр</th><td><a class="cell" href="#zapis" data-pick="5" data-kind="pedicure" aria-label="Выбрать: Педикюр без покрытия, 1700 ₽">1700 ₽</a></td><td><a class="cell" href="#zapis" data-pick="6" data-kind="pedicure" aria-label="Выбрать: Педикюр с покрытием, 2000 ₽">2000 ₽</a></td></tr><tr><th scope="row">Сложный педикюр<small>Удаление вросших ногтей</small></th><td><a class="cell" href="#zapis" data-pick="7" data-kind="pedicure" aria-label="Выбрать: Сложный педикюр без покрытия, 2000 ₽">2000 ₽</a></td><td><a class="cell" href="#zapis" data-pick="8" data-kind="pedicure" aria-label="Выбрать: Сложный педикюр с покрытием, 2300 ₽">2300 ₽</a></td></tr><tr><th scope="row">Только пальчики</th><td><a class="cell" href="#zapis" data-pick="9" data-kind="pedicure" aria-label="Выбрать: Только пальчики, 800 ₽">800 ₽</a></td><td><a class="cell" href="#zapis" data-pick="10" data-kind="pedicure" aria-label="Выбрать: Только пальчики с покрытием, 1300 ₽">1300 ₽</a></td></tr></tbody>
     </table>
       </div>
 </section>
@@ -187,12 +291,12 @@
   </label>
   <label class="opt">
     <input type="radio" name="pedicure" value="7">
-    <span class="opt-main"><b>Сложный педикюр без покрытия</b></span>
+    <span class="opt-main"><b>Сложный педикюр без покрытия</b><span>Удаление вросших ногтей</span></span>
     <span class="opt-meta"><b>2000 ₽</b><span>2 ч</span></span>
   </label>
   <label class="opt">
     <input type="radio" name="pedicure" value="8">
-    <span class="opt-main"><b>Сложный педикюр с покрытием</b></span>
+    <span class="opt-main"><b>Сложный педикюр с покрытием</b><span>Удаление вросших ногтей</span></span>
     <span class="opt-meta"><b>2300 ₽</b><span>2 ч 30 мин</span></span>
   </label>
   <label class="opt">

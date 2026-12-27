@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1798324376"><link rel="stylesheet" href="assets/admin.css?v=1798357536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798359746"><script src="assets/cabinet.js?v=1798359746" defer></script></head>
+<body class="cab">
+<header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
+<nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" aria-current="page">Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" >Настройки</a></nav>
+<main class="cab-main">
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<h1>Услуги и цены</h1>
+<p class="msg">Длительность в минутах проставлена примерно. Исправьте её: по ней сайт считает свободное время.</p><p class="hint">Поле «До» нужно, если цена от и до. Снимите галочку «На сайте», чтобы спрятать услугу, не удаляя её.</p>
+<form method="post" class=""><input type="hidden" name="do" value="services"><button class="vh" tabindex="-1">Сохранить</button>
+<h2>Маникюр</h2>
+    <div class="svc" id="s1">
+    <div class="field svc-name"><label>Название<input name="s[1][name]" value="Комбинированный маникюр" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[1][price_min]" inputmode="numeric" value="1000" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[1][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[1][duration]" inputmode="numeric" value="60" required></label></div>
+    <label class="check"><input type="checkbox" name="s[1][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[1][note]" value="Без покрытия" maxlength="120"></label></div>
+      <div class="field"><label>Что входит, каждый пункт с новой строки<textarea name="s[1][includes]" rows="6" maxlength="600"></textarea></label></div>      <div class="move"><button class="link" name="down" value="1">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="1">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s2">
+    <div class="field svc-name"><label>Название<input name="s[2][name]" value="Комплекс 1" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[2][price_min]" inputmode="numeric" value="1700" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[2][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[2][duration]" inputmode="numeric" value="120" required></label></div>
+    <label class="check"><input type="checkbox" name="s[2][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[2][note]" value="Для ногтей, которым не нужно восстановление" maxlength="120"></label></div>
+      <div class="field"><label>Что входит, каждый пункт с новой строки<textarea name="s[2][includes]" rows="6" maxlength="600">Снятие моего покрытия
+Маникюр
+Укрепление гелем
+Однотонное покрытие
+Ремонт 1–2 ногтей
+Лёгкий дизайн</textarea></label></div>      <div class="move"><button class="link" name="up" value="2">↑ Выше</button><button class="link" name="down" value="2">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="2">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s3">
+    <div class="field svc-name"><label>Название<input name="s[3][name]" value="Комплекс 2" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[3][price_min]" inputmode="numeric" value="2000" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[3][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[3][duration]" inputmode="numeric" value="150" required></label></div>
+    <label class="check"><input type="checkbox" name="s[3][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[3][note]" value="Для ногтей, которым нужно восстановление и дизайн" maxlength="120"></label></div>
+      <div class="field"><label>Что входит, каждый пункт с новой строки<textarea name="s[3][includes]" rows="6" maxlength="600">Снятие моего покрытия
+Маникюр
+Восстановление архитектуры
+Однотонное покрытие
+Ремонт, достраивание углов</textarea></label></div>      <div class="move"><button class="link" name="up" value="3">↑ Выше</button><button class="link" name="down" value="3">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="3">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s4">
+    <div class="field svc-name"><label>Название<input name="s[4][name]" value="Комплекс 3" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[4][price_min]" inputmode="numeric" value="2500" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[4][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[4][duration]" inputmode="numeric" value="180" required></label></div>
+    <label class="check"><input type="checkbox" name="s[4][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[4][note]" value="Наращивание ногтей" maxlength="120"></label></div>
+      <div class="field"><label>Что входит, каждый пункт с новой строки<textarea name="s[4][includes]" rows="6" maxlength="600">Маникюр
+Наращивание гелем любой длины
+Однотонное покрытие
+Дизайн 2–3 ногтей, втирка, слайдер или стемпинг</textarea></label></div>      <div class="move"><button class="link" name="up" value="4">↑ Выше</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="4">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <h2>Педикюр</h2>
+    <div class="svc" id="s5">
+    <div class="field svc-name"><label>Название<input name="s[5][name]" value="Педикюр без покрытия" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[5][price_min]" inputmode="numeric" value="1700" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[5][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[5][duration]" inputmode="numeric" value="90" required></label></div>
+    <label class="check"><input type="checkbox" name="s[5][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[5][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="down" value="5">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="5">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s6">
+    <div class="field svc-name"><label>Название<input name="s[6][name]" value="Педикюр с покрытием" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[6][price_min]" inputmode="numeric" value="2000" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[6][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[6][duration]" inputmode="numeric" value="120" required></label></div>
+    <label class="check"><input type="checkbox" name="s[6][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[6][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="6">↑ Выше</button><button class="link" name="down" value="6">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="6">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s7">
+    <div class="field svc-name"><label>Название<input name="s[7][name]" value="Сложный педикюр без покрытия" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[7][price_min]" inputmode="numeric" value="2000" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[7][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[7][duration]" inputmode="numeric" value="120" required></label></div>
+    <label class="check"><input type="checkbox" name="s[7][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[7][note]" value="Удаление вросших ногтей" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="7">↑ Выше</button><button class="link" name="down" value="7">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="7">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s8">
+    <div class="field svc-name"><label>Название<input name="s[8][name]" value="Сложный педикюр с покрытием" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[8][price_min]" inputmode="numeric" value="2300" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[8][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[8][duration]" inputmode="numeric" value="150" required></label></div>
+    <label class="check"><input type="checkbox" name="s[8][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[8][note]" value="Удаление вросших ногтей" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="8">↑ Выше</button><button class="link" name="down" value="8">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="8">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s9">
+    <div class="field svc-name"><label>Название<input name="s[9][name]" value="Только пальчики" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[9][price_min]" inputmode="numeric" value="800" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[9][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[9][duration]" inputmode="numeric" value="45" required></label></div>
+    <label class="check"><input type="checkbox" name="s[9][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[9][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="9">↑ Выше</button><button class="link" name="down" value="9">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="9">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s10">
+    <div class="field svc-name"><label>Название<input name="s[10][name]" value="Только пальчики с покрытием" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[10][price_min]" inputmode="numeric" value="1300" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[10][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[10][duration]" inputmode="numeric" value="75" required></label></div>
+    <label class="check"><input type="checkbox" name="s[10][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[10][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="10">↑ Выше</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="10">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <p class="hint">Услуги с одинаковым началом и окончаниями «без покрытия» и «с покрытием» встают в прайсе в одну строку.</p><h2>Дополнительно</h2>
+    <div class="svc" id="s11">
+    <div class="field svc-name"><label>Название<input name="s[11][name]" value="Снятие чужого покрытия" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[11][price_min]" inputmode="numeric" value="200" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[11][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[11][duration]" inputmode="numeric" value="20" required></label></div>
+    <label class="check"><input type="checkbox" name="s[11][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[11][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="down" value="11">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="11">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s12">
+    <div class="field svc-name"><label>Название<input name="s[12][name]" value="Дизайн" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[12][price_min]" inputmode="numeric" value="50" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[12][price_max]" inputmode="numeric" value="200"></label></div>
+    <div class="field"><label>Минут<input name="s[12][duration]" inputmode="numeric" value="20" required></label></div>
+    <label class="check"><input type="checkbox" name="s[12][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[12][note]" value="1–10 ногтей, стемпинг, слайдер или втирка" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="12">↑ Выше</button><button class="link" name="down" value="12">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="12">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s13">
+    <div class="field svc-name"><label>Название<input name="s[13][name]" value="Френч" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[13][price_min]" inputmode="numeric" value="200" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[13][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[13][duration]" inputmode="numeric" value="20" required></label></div>
+    <label class="check"><input type="checkbox" name="s[13][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[13][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="13">↑ Выше</button><button class="link" name="down" value="13">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="13">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s14">
+    <div class="field svc-name"><label>Название<input name="s[14][name]" value="Наращивание ногтя" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[14][price_min]" inputmode="numeric" value="100" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[14][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[14][duration]" inputmode="numeric" value="10" required></label></div>
+    <label class="check"><input type="checkbox" name="s[14][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[14][note]" value="Цена за один" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="14">↑ Выше</button><button class="link" name="down" value="14">↓ Ниже</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="14">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="svc" id="s15">
+    <div class="field svc-name"><label>Название<input name="s[15][name]" value="SPA-уход" maxlength="80" required></label></div>
+    <div class="field"><label>Цена, ₽<input name="s[15][price_min]" inputmode="numeric" value="300" required></label></div>
+    <div class="field"><label>До, ₽<input name="s[15][price_max]" inputmode="numeric" value=""></label></div>
+    <div class="field"><label>Минут<input name="s[15][duration]" inputmode="numeric" value="20" required></label></div>
+    <label class="check"><input type="checkbox" name="s[15][active]" value="1" checked> На сайте</label>
+    <details><summary>Пояснение, порядок, удаление</summary>
+      <div class="field"><label>Пояснение под названием<input name="s[15][note]" value="" maxlength="120"></label></div>
+            <div class="move"><button class="link" name="up" value="15">↑ Выше</button>        <details><summary>Удалить</summary><button class="link" name="delete" value="15">Да, удалить услугу</button></details></div>
+    </details>
+  </div>
+    <div class="save"><button class="btn">Сохранить услуги</button></div></form>
+<h2>Новая услуга</h2>
+<form method="post" class="stack"><input type="hidden" name="do" value="service_add">  <div class="two"><div class="field"><label for="category">Раздел</label><select id="category" name="category"><option value="manicure">Маникюр</option><option value="pedicure">Педикюр</option><option value="extra">Дополнительно</option></select></div><div class="field"><label for="n">Название</label><input id="n" name="name" maxlength="80" value="" required></div></div>
+  <div class="two"><div class="field"><label for="p">Цена, ₽</label><input id="p" name="price_min" inputmode="numeric" value="" required></div><div class="field"><label for="d">Минут</label><input id="d" name="duration" inputmode="numeric" value="" required></div></div>
+  <div class="field"><label for="note">Пояснение, если нужно</label><input id="note" name="note" maxlength="120" value=""></div>
+  <button class="btn">Добавить услугу</button>
+</form>
+</main>
+</body></html>

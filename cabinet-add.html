@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1798324376"><link rel="stylesheet" href="assets/admin.css?v=1798357536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798359746"><script src="assets/cabinet.js?v=1798359746" defer></script></head>
+<body class="cab">
+<header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
+<nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" aria-current="page">Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" >Настройки</a></nav>
+<main class="cab-main">
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<h1>Добавить запись</h1>
+<p class="hint">Для клиентов, которые написали или позвонили. Время сразу закроется на сайте. Здесь можно записать и вне рабочих часов.</p>
+<form method="post" class="stack"><input type="hidden" name="do" value="add">    <div class="field"><label for="manicure">Маникюр</label><select id="manicure" name="manicure"><option value="">Нет</option>
+  <option value="1" >Комбинированный маникюр, 1 ч</option><option value="2" >Комплекс 1, 2 ч</option><option value="3" >Комплекс 2, 2 ч 30 мин</option><option value="4" >Комплекс 3, 3 ч</option></select></div>
+  <div class="field"><label for="pedicure">Педикюр</label><select id="pedicure" name="pedicure"><option value="">Нет</option>
+  <option value="5" >Педикюр без покрытия, 1 ч 30 мин</option><option value="6" >Педикюр с покрытием, 2 ч</option><option value="7" >Сложный педикюр без покрытия, 2 ч</option><option value="8" >Сложный педикюр с покрытием, 2 ч 30 мин</option><option value="9" >Только пальчики, 45 мин</option><option value="10" >Только пальчики с покрытием, 1 ч 15 мин</option></select></div>
+  <fieldset><legend>Дополнительно к маникюру</legend>    <label class="check"><input type="checkbox" name="extras[11]" value="1" > Снятие чужого покрытия</label>
+      <label class="check"><input type="checkbox" name="extras[12]" value="1" > Дизайн</label>
+      <label class="check"><input type="checkbox" name="extras[13]" value="1" > Френч</label>
+      <label class="check"><select name="extras[14]"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select> Наращивание ногтя</label>
+      <label class="check"><input type="checkbox" name="extras[15]" value="1" > SPA-уход</label>
+  </fieldset>
+  <div class="two"><div class="field"><label for="date">Дата</label><input id="date" name="date" type="date" min="2026-12-27" value="2026-12-27" required></div>
+  <div class="field"><label for="time">Время</label><input id="time" name="time" type="time" step="300" value="" required></div></div>
+  <div class="two"><div class="field"><label for="name">Имя клиента</label><input id="name" name="name" maxlength="60" value="" required></div>
+  <div class="field"><label for="phone">Телефон, если есть</label><input id="phone" name="phone" type="tel" maxlength="30" value=""></div></div>
+  <div class="field"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="2" maxlength="300"></textarea></div>
+  <button class="btn">Добавить запись</button>
+</form>
+</main>
+</body></html>

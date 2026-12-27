@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1798324376"><link rel="stylesheet" href="assets/admin.css?v=1798357536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798359746"><script src="assets/cabinet.js?v=1798359746" defer></script></head>
+<body class="cab">
+<header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
+<nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" aria-current="page">Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" >Настройки</a></nav>
+<main class="cab-main">
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<h1>Закрыть время</h1>
+<p class="hint">Выходной, отпуск или личные дела: в эти часы клиенты не смогут записаться.</p>
+<form method="post" class="stack"><input type="hidden" name="do" value="block">  <div class="field"><label for="date">Дата</label><input id="date" name="date" type="date" min="2026-12-27" value="" required></div>
+  <label class="check"><input type="checkbox" name="all_day" value="1"> Весь день</label>
+  <div class="two"><div class="field"><label for="from">С</label><input id="from" name="from" type="time" step="300" value=""></div><div class="field"><label for="to">До</label><input id="to" name="to" type="time" step="300" value=""></div></div>
+  <button class="btn">Закрыть время</button>
+</form>
+</main>
+</body></html>

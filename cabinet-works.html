@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1798324376"><link rel="stylesheet" href="assets/admin.css?v=1798357536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798359746"><script src="assets/cabinet.js?v=1798359746" defer></script></head>
+<body class="cab">
+<header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
+<nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" aria-current="page">Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" >Настройки</a></nav>
+<main class="cab-main">
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<h1>Фото работ</h1>
+<p class="hint">Новое фото встаёт первым. Первые три видны ещё и в начале сайта. Если указать услугу, фото появится в прайсе и клиент сможет записаться прямо с него.</p>
+<form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_add">  <div class="field"><label for="photos">Фото, можно несколько</label><input id="photos" name="photos[]" type="file" accept="image/*" multiple required></div>
+  <div class="two">
+    <div class="field"><label for="service_id">Какая это услуга</label><select id="service_id" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+    <div class="field"><label for="title">Подпись, если нужна</label><input id="title" name="title" maxlength="80"></div>
+  </div>
+  <button class="btn">Добавить фото</button><p class="hint upload-state" role="status"></p>
+</form>
+<ul class="works-list">  <li id="w6"><img src="photos/f7a556eb8a7bc1d56814ddae.webp" width="626" height="782" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="6"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="6">
+        <div class="field"><label for="t6">Подпись</label><input id="t6" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v6">Услуга</label><select id="v6" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="6">
+        <div class="field"><label for="r6">Заменить фото</label><input id="r6" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+            <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="6"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w12"><img src="photos/d569380d1f69f1ed1de1bd10.webp" width="626" height="782" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="12"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="12"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="12">
+        <div class="field"><label for="t12">Подпись</label><input id="t12" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v12">Услуга</label><select id="v12" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="12">
+        <div class="field"><label for="r12">Заменить фото</label><input id="r12" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="12"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="12"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w14"><img src="photos/8a3be9e2d0c5008a26f32c7c.webp" width="628" height="785" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="14"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="14"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="14">
+        <div class="field"><label for="t14">Подпись</label><input id="t14" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v14">Услуга</label><select id="v14" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="14">
+        <div class="field"><label for="r14">Заменить фото</label><input id="r14" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="14"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="14"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w7"><img src="photos/ae025ae7dead865f88d03fe2.webp" width="628" height="785" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="7"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="7"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="7">
+        <div class="field"><label for="t7">Подпись</label><input id="t7" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v7">Услуга</label><select id="v7" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="7">
+        <div class="field"><label for="r7">Заменить фото</label><input id="r7" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="7"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="7"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w5"><img src="photos/cd94e134f120ec622c7706d8.webp" width="580" height="725" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="5"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="5"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="5">
+        <div class="field"><label for="t5">Подпись</label><input id="t5" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v5">Услуга</label><select id="v5" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="5">
+        <div class="field"><label for="r5">Заменить фото</label><input id="r5" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="5"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="5"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w1"><img src="photos/54c36552fc9b1c244da39e81.webp" width="533" height="666" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="1"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="1"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="1">
+        <div class="field"><label for="t1">Подпись</label><input id="t1" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v1">Услуга</label><select id="v1" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="1">
+        <div class="field"><label for="r1">Заменить фото</label><input id="r1" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="1"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="1"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w2"><img src="photos/f3dd228f334e487b738467cd.webp" width="500" height="625" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="2"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="2"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="2">
+        <div class="field"><label for="t2">Подпись</label><input id="t2" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v2">Услуга</label><select id="v2" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="2">
+        <div class="field"><label for="r2">Заменить фото</label><input id="r2" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="2"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="2"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w3"><img src="photos/82f1d89b4ba2c1226ecc058d.webp" width="580" height="725" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="3"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="3"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="3">
+        <div class="field"><label for="t3">Подпись</label><input id="t3" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v3">Услуга</label><select id="v3" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="3">
+        <div class="field"><label for="r3">Заменить фото</label><input id="r3" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="3"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="3"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w4"><img src="photos/44979b8e4a8891d3197c27e7.webp" width="586" height="732" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="4"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="4"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="4">
+        <div class="field"><label for="t4">Подпись</label><input id="t4" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v4">Услуга</label><select id="v4" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="4">
+        <div class="field"><label for="r4">Заменить фото</label><input id="r4" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="4"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="4"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w8"><img src="photos/a22955c7664ce8dc1885f8cb.webp" width="600" height="750" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="8"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="8"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="8">
+        <div class="field"><label for="t8">Подпись</label><input id="t8" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v8">Услуга</label><select id="v8" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="8">
+        <div class="field"><label for="r8">Заменить фото</label><input id="r8" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="8"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="8"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w9"><img src="photos/993f8762375ceedf943286b3.webp" width="500" height="625" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="9"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="9"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="9">
+        <div class="field"><label for="t9">Подпись</label><input id="t9" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v9">Услуга</label><select id="v9" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="9">
+        <div class="field"><label for="r9">Заменить фото</label><input id="r9" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="9"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="9"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w10"><img src="photos/8d3ec01cadaade8e2033c0c2.webp" width="616" height="770" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="10"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="10"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="10">
+        <div class="field"><label for="t10">Подпись</label><input id="t10" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v10">Услуга</label><select id="v10" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="10">
+        <div class="field"><label for="r10">Заменить фото</label><input id="r10" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="10"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="10"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w11"><img src="photos/1b88b398e619def8cded5d19.webp" width="568" height="710" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="11"><button class="link" >← Раньше</button></form><form method="post" class=""><input type="hidden" name="do" value="work_down"><input type="hidden" name="id" value="11"><button class="link" >Позже →</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="11">
+        <div class="field"><label for="t11">Подпись</label><input id="t11" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v11">Услуга</label><select id="v11" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="11">
+        <div class="field"><label for="r11">Заменить фото</label><input id="r11" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="11"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="11"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+  <li id="w13"><img src="photos/3f21a4e5e777795a8025ff8b.webp" width="576" height="720" alt="Фото работы" loading="lazy">
+    <p>Услуга не указана</p>
+    <div class="move"><form method="post" class=""><input type="hidden" name="do" value="work_up"><input type="hidden" name="id" value="13"><button class="link" >← Раньше</button></form></div>
+    <details><summary>Изменить</summary>
+      <form method="post" class="stack"><input type="hidden" name="do" value="work_edit"><input type="hidden" name="id" value="13">
+        <div class="field"><label for="t13">Подпись</label><input id="t13" name="title" maxlength="80" value=""></div>
+        <div class="field"><label for="v13">Услуга</label><select id="v13" name="service_id"><option value="">Не указывать</option><option value="1" >Комбинированный маникюр</option><option value="2" >Комплекс 1</option><option value="3" >Комплекс 2</option><option value="4" >Комплекс 3</option><option value="5" >Педикюр без покрытия</option><option value="6" >Педикюр с покрытием</option><option value="7" >Сложный педикюр без покрытия</option><option value="8" >Сложный педикюр с покрытием</option><option value="9" >Только пальчики</option><option value="10" >Только пальчики с покрытием</option></select></div>
+        <button class="btn small">Сохранить</button></form>
+      <form method="post" enctype="multipart/form-data" class="stack upload"><input type="hidden" name="do" value="work_replace"><input type="hidden" name="id" value="13">
+        <div class="field"><label for="r13">Заменить фото</label><input id="r13" name="photos[]" type="file" accept="image/*" required></div>
+        <button class="btn small">Заменить</button><p class="hint upload-state" role="status"></p></form>
+      <form method="post" class=""><input type="hidden" name="do" value="work_first"><input type="hidden" name="id" value="13"><button class="link" >Сделать первым</button></form>      <details><summary>Удалить фото</summary><form method="post" class=""><input type="hidden" name="do" value="work_delete"><input type="hidden" name="id" value="13"><button class="link" >Да, удалить</button></form></details>
+    </details></li>
+</ul>
+</main>
+</body></html>

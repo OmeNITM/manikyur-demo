@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет мастера</title><link rel="icon" href="assets/icon.svg?v=1798277568" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=1798324376"><link rel="stylesheet" href="assets/admin.css?v=1798357536"><script src="assets/mix.js?v=1798357394" defer></script><script src="assets/admin.js?v=1798357444" defer></script><link rel="stylesheet" href="assets/cabinet.css?v=1798359746"><script src="assets/cabinet.js?v=1798359746" defer></script></head>
+<body class="cab">
+<header class="cab-top"><strong>Виктория</strong><a href="./">Открыть сайт</a></header>
+<nav class="cab-nav" aria-label="Кабинет"><a href="cabinet.html" >Записи</a><a href="cabinet-add.html" >Добавить</a><a href="cabinet-time.html" >Закрыть время</a><a href="cabinet-works.html" >Фото работ</a><a href="cabinet-services.html" >Услуги и цены</a><a href="cabinet-colors-0.html" >Цвета</a><a href="cabinet-settings.html" aria-current="page">Настройки</a></nav>
+<main class="cab-main">
+<p class="demo-top">Это показ кабинета с примерами. Всё можно открыть и попробовать, изменения здесь не сохраняются.</p>
+<h1>Настройки</h1>
+<form method="post" class="stack"><input type="hidden" name="do" value="settings">  <h2>Рабочие часы</h2>
+  <div class="wday"><label class="check"><input type="checkbox" name="week[1][on]" value="1" checked> Понедельник</label>
+    <input type="time" step="300" name="week[1][from]" value="10:00" aria-label="Понедельник, начало"><input type="time" step="300" name="week[1][to]" value="20:00" aria-label="Понедельник, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[2][on]" value="1" checked> Вторник</label>
+    <input type="time" step="300" name="week[2][from]" value="10:00" aria-label="Вторник, начало"><input type="time" step="300" name="week[2][to]" value="20:00" aria-label="Вторник, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[3][on]" value="1" checked> Среда</label>
+    <input type="time" step="300" name="week[3][from]" value="10:00" aria-label="Среда, начало"><input type="time" step="300" name="week[3][to]" value="20:00" aria-label="Среда, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[4][on]" value="1" checked> Четверг</label>
+    <input type="time" step="300" name="week[4][from]" value="10:00" aria-label="Четверг, начало"><input type="time" step="300" name="week[4][to]" value="20:00" aria-label="Четверг, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[5][on]" value="1" checked> Пятница</label>
+    <input type="time" step="300" name="week[5][from]" value="10:00" aria-label="Пятница, начало"><input type="time" step="300" name="week[5][to]" value="20:00" aria-label="Пятница, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[6][on]" value="1" checked> Суббота</label>
+    <input type="time" step="300" name="week[6][from]" value="10:00" aria-label="Суббота, начало"><input type="time" step="300" name="week[6][to]" value="18:00" aria-label="Суббота, конец"></div><div class="wday"><label class="check"><input type="checkbox" name="week[7][on]" value="1" > Воскресенье</label>
+    <input type="time" step="300" name="week[7][from]" value="10:00" aria-label="Воскресенье, начало"><input type="time" step="300" name="week[7][to]" value="20:00" aria-label="Воскресенье, конец"></div>  <h2>Правила записи</h2>
+  <div class="two"><div class="field"><label for="buffer">Перерыв между клиентами, минут</label><input id="buffer" name="buffer" inputmode="numeric" value="15" required></div><div class="field"><label for="step">Шаг времени, минут</label><input id="step" name="step" inputmode="numeric" value="30" required></div></div>
+  <div class="two"><div class="field"><label for="lead_hours">Записаться можно не позднее, часов до визита</label><input id="lead_hours" name="lead_hours" inputmode="numeric" value="3" required></div><div class="field"><label for="horizon_days">На сколько дней вперёд открыта запись</label><input id="horizon_days" name="horizon_days" inputmode="numeric" value="30" required></div></div>
+  <div class="field"><label for="cancel_hours">Клиент может отменить сам не позднее, часов до визита</label><input id="cancel_hours" name="cancel_hours" inputmode="numeric" value="24" required></div>  <label class="check"><input type="checkbox" name="auto_confirm" value="1" > Подтверждать записи автоматически</label>
+  <label class="check"><input type="checkbox" name="allow_both" value="1" checked> Разрешить маникюр и педикюр в один визит</label>
+  <h2>Контакты на сайте</h2><p class="hint">Пустые поля на сайте не показываются.</p>
+  <div class="two"><div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" value=""></div><div class="field"><label for="telegram">Telegram</label><input id="telegram" name="telegram" value=""></div><div class="field"><label for="vk">ВКонтакте</label><input id="vk" name="vk" value=""></div><div class="field"><label for="address">Адрес</label><input id="address" name="address" value=""></div></div>
+  <button class="btn">Сохранить настройки</button>
+</form>
+
+</main>
+</body></html>

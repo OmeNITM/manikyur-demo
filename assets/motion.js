@@ -128,7 +128,9 @@ function openFrom(img, dialog) {
       scene?.progress(now);
       setFrame(now > 2.35 ? 3 : Math.round(Math.min(2, now)));
       // На вертикальном экране ногти поднимаются сквозь место панели, поэтому она ждёт их
-      stage.classList.toggle('ready', now > (innerWidth < innerHeight * 0.95 ? 2.62 : 2.35));
+      const ready = now > (innerWidth < innerHeight * 0.95 ? 2.62 : 2.35);
+      stage.classList.toggle('ready', ready);
+      if (!ready) for (const w of windows) if (w.matches('[popover]:popover-open')) w.hidePopover();
     }
     if (deep) {
       // У каждого фото камера притормаживает
@@ -170,6 +172,77 @@ function openFrom(img, dialog) {
     stage.querySelector('.photos').after(img);
   }
 
+  // ---------- Цвета примерки ----------
+  const palette = document.getElementById('palette');
+  const windows = $$('.palette', tryon);
+  const own = document.getElementById('own');
+  const tones = $$('.tones input', palette);
+  const panels = $$('.shades > :not(.tones)', palette);
+  const [hue, sat, lit] = ['hue', 'sat', 'lit'].map((id) => document.getElementById(id));
+  const swatches = $$('[name=color]', tryon).filter((i) => i !== own);
+  const named = (i) => i.closest('label').textContent.trim();
+  const rgb = (hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+  for (const i of swatches) i.nextElementSibling.style.background = i.value;
+  for (const [k, t] of tones.slice(0, -1).entries()) t.nextElementSibling.style.background = mix.trio($$('input', panels[k]).map((i) => i.value));
+
+  function showColor() {
+    const on = tryon.querySelector('[name=color]:checked');
+    document.getElementById('color-name').textContent = on === own ? 'свой оттенок' : named(on);
+    tryon.querySelector('.all i').style.background = palette.contains(on) ? on.value : '';
+  }
+  function showKind(field) {
+    const on = tryon.querySelector(`[name=${field}]:checked`);
+    document.getElementById(field + '-name').textContent = named(on);
+    for (const tile of $$(`#all-${field} [data-kind]`)) tile.classList.toggle('on', tile.dataset.kind === on.value);
+  }
+  const show = { color: showColor, shape: () => showKind('shape'), finish: () => showKind('finish') };
+  // Для своего оттенка мастер увидит код и ближайший цвет из палитры
+  function mixOwn() {
+    const now = [hue, sat, lit].map((i) => +i.value), hex = mix.code(...now), c = rgb(hex);
+    const far = (i) => rgb(i.value).reduce((sum, v, k) => sum + (v - c[k]) ** 2, 0);
+    const near = swatches.reduce((a, b) => (far(b) < far(a) ? b : a));
+    mix.paint(panels.at(-1), now);
+    document.getElementById('own-tip').style.background = hex;
+    document.getElementById('own-near').textContent = `Близко к «${named(near)}»`;
+    for (const i of [hue, sat, lit]) i.setAttribute('aria-valuetext', named(near));
+    own.value = hex;
+    own.nextElementSibling.textContent = `${hex}, близко к «${named(near)}»`;
+  }
+  function takeOwn() {
+    mixOwn();
+    own.checked = true;
+    scene?.color(own.value, false);
+    showColor();
+  }
+  function openTone(n) {
+    tones[n].checked = true;
+    panels.forEach((p, k) => p.classList.toggle('on', k === n));
+    // Свой оттенок начинается с цвета, который уже на ногтях
+    if (panels[n].contains(own) && !own.checked) {
+      mix.hsl(tryon.querySelector('[name=color]:checked').value).forEach((v, k) => { [hue, sat, lit][k].value = v; });
+      mixOwn();
+    }
+  }
+  tones.forEach((t, n) => t.addEventListener('change', () => openTone(n)));
+  palette.addEventListener('beforetoggle', (e) => {
+    if (e.newState !== 'open') return;
+    const n = panels.findIndex((p) => p.querySelector('[name=color]:checked'));
+    if (n >= 0) openTone(n);
+  });
+  openTone(0);
+  for (const i of [hue, sat, lit]) i.addEventListener('input', takeOwn);
+  tryon.addEventListener('change', ({ target: t }) => {
+    if (!show[t.name]) return;
+    scene?.[t.name](t.value);
+    show[t.name]();
+  });
+  if (!palette.showPopover) {
+    for (const w of windows) w.hidden = true;
+    for (const b of $$('[popovertarget]', tryon)) b.addEventListener('click', () => {
+      for (const w of windows) w.hidden = w.id !== b.getAttribute('popovertarget') || !w.hidden;
+    });
+  }
+
   async function start3d() {
     if (calm) return flat();
     try {
@@ -179,12 +252,14 @@ function openFrom(img, dialog) {
       console.warn('3D недоступно, показана картинка:', e.message);
       return flat();
     }
+    // Панель могла сохранить выбор после обновления страницы
+    for (const [k, v] of new FormData(tryon)) scene[k](v);
+    for (const k in show) show[k]();
     canvas.classList.add('on');
     canvas.addEventListener('webglcontextlost', () => { scene = null; setFrame(Math.min(frame, 2)); flat(); ask(); }, { once: true });
     tryon.hidden = pause.hidden = false;
     ask();
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') scene?.pointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
-    tryon.addEventListener('change', ({ target: t }) => scene?.[t.name](t.value));
     let idle = true;
     pause.addEventListener('click', () => {
       idle = !idle;
